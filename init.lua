@@ -36,9 +36,38 @@ vim.schedule(function()
   require "mappings"
 end)
 
-vim.opt.autoindent=true
-vim.opt.smartindent=true
-vim.opt.expandtab=false
+vim.opt.autoindent = true
+vim.opt.smartindent = true
+vim.opt.expandtab = false
 
+local cmp = require "cmp"
+cmp.setup {
+  preselect = cmp.PreselectMode.None, -- не подсвечивать ничего заранее
+  completion = {
+    completeopt = "menu,menuone",
+  },
+  mapping = {
+    ["<CR>"] = cmp.mapping.confirm { select = false },
+    ["<C-j>"] = cmp.mapping.select_next_item(),
+    ["<C-k>"] = cmp.mapping.select_prev_item(),
+  },
+  -- сортировка: точное совпадение сверху
+  sorting = {
+    comparators = {
+      cmp.config.compare.offset,
+      cmp.config.compare.exact,
+      cmp.config.compare.score,
+      cmp.config.compare.recently_used,
+      cmp.config.compare.locality,
+      cmp.config.compare.kind,
+      cmp.config.compare.length,
+      cmp.config.compare.order,
+    },
+  },
+}
 
-
+vim.diagnostic.config {
+  virtual_text = true, -- ← вот это
+  signs = true,
+  underline = true,
+}

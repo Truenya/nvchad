@@ -50,5 +50,23 @@ vim.opt.smartindent = true
 vim.opt.cindent = true
 -- use language‐specific plugins for indenting (better):
 -- vim.filetype plugin indent on
-vim.g.tabby_inline_completion_keybinding_accept = "<leader><Tab>"
+-- vim.g.tabby_inline_completion_keybinding_accept = "<leader><Tab>"
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
+--
+
+local opts = { noremap = true, silent = false }
+map("n", "<leader>zn", function()
+  vim.ui.input({ prompt = "Title: " }, function(title)
+    if title then
+      vim.cmd("ZkNew { title = '" .. title .. "' }")
+    end
+  end)
+end, opts)
+map("n", "<leader>zo", "<Cmd>ZkNotes { sort = { 'modified' } }<CR>", opts)
+map("n", "<leader>zt", "<Cmd>ZkTags<CR>", opts)
+map("n", "<leader>zf", function()
+  local query = vim.fn.input "Search: "
+  if query ~= "" then
+    vim.cmd("ZkNotes { sort = { 'modified' }, match = { '" .. query .. "' } }")
+  end
+end, opts)

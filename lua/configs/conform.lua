@@ -2,6 +2,7 @@ local options = {
   formatters_by_ft = {
     go = { "gofumpt" },
     lua = { "stylua" },
+    json = { "fixjson" },
   },
 
   format_on_save = {

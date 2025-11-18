@@ -6,12 +6,15 @@
 local M = {}
 
 M.base46 = {
-	theme = "wombat",
+	theme = "gruvbox",
+  hl_override = {
+    -- активный параметр в окне signature-help
+    LspSignatureActiveParameter = { fg = "#ffffff", bg = "#264f78", bold = true },
 
-	-- hl_override = {
-	-- 	Comment = { italic = true },
-	-- 	["@comment"] = { italic = true },
-	-- },
+    -- по желанию: фон и рамка всего float-окна
+    NormalFloat = { bg = "#1e1e1e", fg = "#d4d4d4" },
+    FloatBorder = { fg = "#569cd6", bg = "#1e1e1e" },
+  },
 }
 
 return M
