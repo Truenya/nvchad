@@ -1,5 +1,28 @@
 return {
   {
+    "NeogitOrg/neogit",
+    lazy = true,
+    dependencies = {
+      "nvim-lua/plenary.nvim", -- required
+
+      -- Only one of these is needed.
+      "sindrets/diffview.nvim", -- optional
+
+      -- Only one of these is needed.
+      "nvim-telescope/telescope.nvim", -- optional
+    },
+    cmd = "Neogit",
+    keys = {
+      { "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" },
+    },
+  },
+  {
+    "jose-elias-alvarez/null-ls.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+    },
+  },
+  {
     "zk-org/zk-nvim",
     lazy = false,
     config = function()
@@ -17,6 +40,17 @@ return {
     event = "BufWritePre", -- uncomment for format on save
     opts = require "configs.conform",
   },
+  -- {
+  --   "TabbyML/vim-tabby",
+  --   lazy = false,
+  --   dependencies = { "neovim/nvim-lspconfig" },
+  --   init = function()
+  --     -- команда, которую плагин будет вызывать для старта сервера
+  --     vim.g.tabby_agent_start_command = { "npx", "tabby-agent", "--stdio" }
+  --     -- автоматически показывать подсказки
+  --     vim.g.tabby_inline_completion_trigger = "auto"
+  --   end,
+  -- },
   {
     "neovim/nvim-lspconfig",
     config = function()
@@ -87,7 +121,7 @@ return {
   --         openai_fim_compatible = {
   --           name = "CodeComplete",
   --           end_point = "http://192.168.1.2:11434/v1/completions",
-  --           model = "qwen2.5-coder:32b",
+  --           model = "qwen2.5-coder:14b",
   --           stream = false,
   --           -- Ollama не требует реального ключа, но поле должно быть ≠ nil
   --           api_key = "TERM",
@@ -152,6 +186,7 @@ return {
 
       lint.linters_by_ft = {
         go = { "golangcilint" },
+        python = { "ruff" },
       }
 
       local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
